@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance Glossary – FinTools</title>
+  <meta name="description" content="Searchable glossary of finance, investing, banking and tax terms in plain language.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Fin<span>Tools</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a class="active" href="glossary.html">Glossary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>Finance Glossary</h1>
+      <p>Plain-language definitions of common money and investing terms.</p>
+    </div>
+
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search terms, e.g. inflation" aria-label="Search glossary">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="az" id="az" aria-label="Jump to letter"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+
+    <div id="list"></div>
+    <noscript><p class="empty">Please enable JavaScript to use the glossary.</p></noscript>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">For education only. Not financial advice.</div>
+  </footer>
+
+  <script src="glossary.js"></script>
+</body>
+</html>
