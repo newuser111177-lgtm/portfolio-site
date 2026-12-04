@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FinTools – Simple finance tools and explainers</title>
-  <meta name="description" content="Plain-language finance glossary and calculators.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>FinTools – Finance you can see and try</title>
+  <meta name="description" content="A plain-language finance glossary connected to live calculators. Private, no sign-up.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,32 +15,49 @@
       <nav>
         <a class="active" href="index.html">Home</a>
         <a href="glossary.html">Glossary</a>
+        <a href="calculators.html">Calculators</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <h1>Finance, explained simply.</h1>
-      <p>A plain-language glossary of money and investing terms, with calculators on the way. No jargon, no sign-up.</p>
-      <a class="btn" href="glossary.html">Browse the glossary</a>
+      <h1>Finance you can see and try.</h1>
+      <p>Learn a money term, then play with it. Every explanation connects to a calculator, and every example can use your own numbers. No sign-up, nothing sent anywhere.</p>
+      <a class="btn" href="calculators.html">Open the calculators</a>
+      <a class="btn-alt" href="glossary.html">Browse the glossary</a>
     </section>
 
     <section class="cards">
       <div class="card">
-        <h3>Glossary</h3>
-        <p>Searchable definitions with simple examples, grouped by topic.</p>
-        <a href="glossary.html">Open glossary &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>SIP &amp; compound interest</h3>
-        <p>See how regular investing grows over time.</p>
-        <span class="soon">Coming soon</span>
+        <h3>SIP &amp; growth</h3>
+        <p>See how regular investing compounds, year by year.</p>
+        <a href="calculators.html#sip">Try it &rarr;</a>
       </div>
       <div class="card">
         <h3>EMI &amp; loans</h3>
-        <p>Work out monthly payments and total interest.</p>
-        <span class="soon">Coming soon</span>
+        <p>See how much of what you repay is really interest.</p>
+        <a href="calculators.html#emi">Try it &rarr;</a>
+      </div>
+      <div class="card">
+        <h3>Inflation &amp; real cost</h3>
+        <p>Watch rising prices shrink what your money can buy.</p>
+        <a href="calculators.html#inflation">Try it &rarr;</a>
+      </div>
+    </section>
+
+    <section class="points">
+      <div class="card">
+        <h3>Connected</h3>
+        <p>Glossary terms link straight to the calculator that shows them in action.</p>
+      </div>
+      <div class="card">
+        <h3>Made for you</h3>
+        <p>Enter your own figures once and the examples across the site speak in your numbers.</p>
+      </div>
+      <div class="card">
+        <h3>Private by design</h3>
+        <p>Everything runs in your browser. No accounts, no tracking, no outside requests.</p>
       </div>
     </section>
   </main>

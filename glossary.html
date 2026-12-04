@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Finance Glossary – FinTools</title>
-  <meta name="description" content="Searchable glossary of finance, investing, banking and tax terms in plain language.">
+  <meta name="description" content="Searchable glossary of finance, investing, banking and tax terms in plain language, with examples using your own numbers.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,6 +15,7 @@
       <nav>
         <a href="index.html">Home</a>
         <a class="active" href="glossary.html">Glossary</a>
+        <a href="calculators.html">Calculators</a>
       </nav>
     </div>
   </header>
@@ -21,8 +23,18 @@
   <main class="wrap">
     <div class="page-head">
       <h1>Finance Glossary</h1>
-      <p>Plain-language definitions of common money and investing terms.</p>
+      <p>Plain-language definitions of common money and investing terms. Many have a "Try it" link to a live calculator.</p>
     </div>
+
+    <details class="mine" id="mine">
+      <summary>My numbers: see examples with your own figures</summary>
+      <div class="fields" id="mine-fields"></div>
+      <div class="mine-controls">
+        <label><input type="checkbox" id="mine-toggle"> Show examples with my numbers</label>
+        <button type="button" class="linkbtn" id="mine-reset">Clear my saved numbers</button>
+      </div>
+      <p class="fineprint">Private by design: your numbers stay on this device and are never sent anywhere. No sign-up needed.</p>
+    </details>
 
     <div class="tools">
       <input id="search" type="search" placeholder="Search terms, e.g. inflation" aria-label="Search glossary">
@@ -36,9 +48,10 @@
   </main>
 
   <footer class="site">
-    <div class="wrap">For education only. Not financial advice.</div>
+    <div class="wrap">For education only. Not financial advice. This site loads no outside scripts and makes no network requests.</div>
   </footer>
 
+  <script src="shared.js"></script>
   <script src="glossary.js"></script>
 </body>
 </html>

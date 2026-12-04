@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Calculators – FinTools</title>
+  <meta name="description" content="SIP, EMI and inflation calculators with visual explainers. Private, runs in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Fin<span>Tools</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="glossary.html">Glossary</a>
+        <a class="active" href="calculators.html">Calculators</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>Calculators</h1>
+      <p>Move the sliders and watch the picture change. Amounts are in Indian rupees.</p>
+    </div>
+
+    <p class="privacy"><strong>Private by design.</strong> Everything runs in your browser. No sign-up, no tracking, nothing is sent anywhere. Your numbers are saved only on this device.
+      <button type="button" class="linkbtn" id="reset">Clear my saved numbers</button></p>
+
+    <div class="tabs" role="tablist" aria-label="Calculators">
+      <button type="button" role="tab" id="tab-sip" data-tab="sip" aria-selected="true" aria-controls="panel-sip">SIP &amp; growth</button>
+      <button type="button" role="tab" id="tab-emi" data-tab="emi" aria-selected="false" aria-controls="panel-emi">EMI &amp; loans</button>
+      <button type="button" role="tab" id="tab-inflation" data-tab="inflation" aria-selected="false" aria-controls="panel-inflation">Inflation &amp; real cost</button>
+    </div>
+
+    <section class="panel" id="panel-sip" role="tabpanel" aria-labelledby="tab-sip">
+      <div class="fields"></div>
+      <div class="tiles"></div>
+      <div class="legend"><span class="sw sw-inv"></span> Money you put in <span class="sw sw-gain"></span> Growth earned</div>
+      <div class="chart"></div>
+      <p class="insight"></p>
+      <p class="related"></p>
+      <p class="fineprint">Illustration only. Real returns vary and are not guaranteed.</p>
+    </section>
+
+    <section class="panel" id="panel-emi" role="tabpanel" aria-labelledby="tab-emi" hidden>
+      <div class="fields"></div>
+      <div class="tiles"></div>
+      <div class="emi-visuals">
+        <div class="donut"></div>
+        <div>
+          <div class="legend"><span class="sw sw-inv"></span> Principal repaid <span class="sw sw-lost"></span> Interest paid</div>
+          <div class="chart"></div>
+        </div>
+      </div>
+      <p class="insight"></p>
+      <p class="related"></p>
+      <p class="fineprint">Assumes a fixed rate and equal monthly payments. Your lender's figures may differ slightly.</p>
+    </section>
+
+    <section class="panel" id="panel-inflation" role="tabpanel" aria-labelledby="tab-inflation" hidden>
+      <div class="fields"></div>
+      <div class="tiles"></div>
+      <div class="legend"><span class="sw sw-gain"></span> What your money can still buy <span class="sw sw-lost"></span> Lost to rising prices</div>
+      <div class="chart"></div>
+      <p class="insight"></p>
+      <p class="related"></p>
+      <p class="fineprint">Assumes a steady inflation rate. Actual inflation changes from year to year.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">For education only. Not financial advice. This site loads no outside scripts and makes no network requests.</div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="calculators.js"></script>
+</body>
+</html>
