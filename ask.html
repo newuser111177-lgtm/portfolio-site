@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Ask in one line – FinTools</title>
+  <meta name="description" content="Type a money question in plain words and get an answer with the working shown.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Fin<span>Tools</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a class="active" href="ask.html">Ask</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="surprises.html">Surprises</a>
+        <a href="checkin.html">Check-in</a>
+        <a href="method.html">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="page-head">
+      <h1>Ask in one line</h1>
+      <p>Type a money question in plain words. Amounts in rupees, lakh, crore or k all work.</p>
+    </div>
+    <div class="askbox">
+      <input id="q" type="text" placeholder="e.g. 5000 a month for 10 years" aria-label="Your question" autocomplete="off">
+      <button class="btn" id="go" type="button">Answer</button>
+    </div>
+    <div class="chips" id="examples"></div>
+    <div id="answer" aria-live="polite"></div>
+    <p class="fineprint">It understands monthly investing, lump sums, loans and EMIs, inflation, and goals like “1 crore in 12 years”. If you leave out a rate or a period, it uses your saved values and tells you which ones it assumed.</p>
+
+  </main>
+
+  <footer class="site">
+    <div class="wrap">For education only. Not financial advice. This site loads no outside scripts and makes no network requests.</div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="ask.js"></script>
+</body>
+</html>

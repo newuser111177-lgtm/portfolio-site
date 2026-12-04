@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Quiz and term of the day – FinTools</title>
+  <meta name="description" content="A new finance term every day and a quick five-question quiz.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Fin<span>Tools</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="ask.html">Ask</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="glossary.html">Glossary</a>
+        <a class="active" href="quiz.html">Quiz</a>
+        <a href="surprises.html">Surprises</a>
+        <a href="checkin.html">Check-in</a>
+        <a href="method.html">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="page-head">
+      <h1>Quiz &amp; term of the day</h1>
+      <p>Learn one term a day, then test yourself.</p>
+    </div>
+    <h2 class="section-title">Term of the day</h2>
+    <div class="card" id="tod"></div>
+
+    <h2 class="section-title">Test yourself</h2>
+    <p class="count" id="stats"></p>
+    <p><button class="btn" id="start" type="button">Start a 5-question quiz</button></p>
+    <div id="quiz"></div>
+
+  </main>
+
+  <footer class="site">
+    <div class="wrap">For education only. Not financial advice. This site loads no outside scripts and makes no network requests.</div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="terms.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

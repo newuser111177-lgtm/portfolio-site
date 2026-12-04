@@ -15,7 +15,7 @@
   var FIELDS = {
     sip:       { label: "Monthly investment (SIP)",  min: 500,    max: 200000,   step: 500,    prefix: "₹" },
     years:     { label: "Investment period",         min: 1,      max: 40,       step: 1,      suffix: " yrs" },
-    rate:      { label: "Expected return per year",  min: 1,      max: 20,       step: 0.5,    suffix: "%" },
+    rate:      { label: "Assumed return per year",  min: 1,      max: 20,       step: 0.5,    suffix: "%" },
     loan:      { label: "Loan amount",               min: 100000, max: 20000000, step: 50000,  prefix: "₹" },
     loanRate:  { label: "Loan interest rate",        min: 1,      max: 20,       step: 0.1,    suffix: "%" },
     loanYears: { label: "Loan tenure",               min: 1,      max: 30,       step: 1,      suffix: " yrs" },
@@ -164,6 +164,65 @@
     return wrap;
   }
 
+  // ---- more maths: SIP by whole months ----
+  function sipFVm(monthly, months, ratePct) {
+    var r = ratePct / 1200;
+    if (r === 0) return monthly * months;
+    return monthly * ((Math.pow(1 + r, months) - 1) / r) * (1 + r);
+  }
+
+  // ---- small helpers (storage can be blocked, so every access is wrapped) ----
+  var store = {
+    get: function (name, fallback) {
+      try { var r = localStorage.getItem(name); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+    },
+    set: function (name, value) {
+      try { localStorage.setItem(name, JSON.stringify(value)); return true; } catch (e) { return false; }
+    },
+    remove: function (name) { try { localStorage.removeItem(name); } catch (e) { /* ignore */ } }
+  };
+
+  function legacyCopy(text) {
+    try {
+      var t = document.createElement("textarea");
+      t.value = text;
+      t.setAttribute("readonly", "");
+      t.className = "offscreen";
+      document.body.appendChild(t);
+      t.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(t);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text)); });
+          return;
+        }
+      } catch (e) { /* fall through */ }
+      resolve(legacyCopy(text));
+    });
+  }
+  function siteUrl() { return location.origin + location.pathname.replace(/[^\/]*$/, ""); }
+
+  function dayNumber() {
+    var d = new Date();
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  }
+  function termOfDay(list) { return list[dayNumber() % list.length]; }
+
+  function monthKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2);
+  }
+
+  // The "Clear my saved numbers" button, wherever a page has one.
+  var resetBtn = document.getElementById("reset");
+  if (resetBtn) resetBtn.addEventListener("click", reset);
+
   window.Fin = {
     get: function () { return profile; },
     isSaved: function () { return saved; },
@@ -173,6 +232,8 @@
     field: field,
     FIELDS: FIELDS,
     inr: inr, short: short, axis: axis, trim: trim, slug: slug,
-    sipFV: sipFV, lumpFV: lumpFV, emi: emi, deflate: deflate
+    sipFV: sipFV, sipFVm: sipFVm, lumpFV: lumpFV, emi: emi, deflate: deflate,
+    store: store, copyText: copyText, siteUrl: siteUrl,
+    dayNumber: dayNumber, termOfDay: termOfDay, monthKey: monthKey
   };
 })();

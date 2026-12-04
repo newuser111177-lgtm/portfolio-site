@@ -352,3 +352,77 @@ footer.site {
   font-weight: 600;
 }
 .btn-alt:hover { text-decoration: none; border-color: var(--accent); }
+
+/* ---------- multi-page layout ---------- */
+header.site .wrap { flex-wrap: wrap; gap: 8px 16px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+nav a { margin-left: 0; }
+.crumb { margin: 0 0 4px !important; font-size: 0.9rem; }
+.section-title { font-size: 1.25rem; margin: 32px 0 12px; }
+.stack { display: grid; gap: 16px; margin-bottom: 8px; }
+.stack .card[hidden] { display: none; }
+.offscreen { position: absolute; left: -9999px; top: 0; }
+
+button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.btn-alt { background: var(--surface); font: inherit; font-weight: 600; cursor: pointer; color: var(--text); }
+button.btn-alt, label.btn-alt { margin-left: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 4px; }
+.status { color: var(--muted); font-size: 0.9rem; }
+.filebtn { position: relative; display: inline-block; cursor: pointer; padding: 11px 22px; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.lead { font-size: 1.15rem; font-weight: 600; margin: 0 0 14px; }
+
+/* ---------- ask ---------- */
+.askbox { display: flex; gap: 10px; margin: 12px 0; max-width: 720px; }
+.askbox input {
+  flex: 1; min-width: 0; padding: 13px 16px; font: inherit; font-size: 1.05rem;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text);
+}
+.askbox input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.answer { margin-top: 16px; }
+.split svg { width: 100%; height: 14px; display: block; border-radius: 7px; overflow: hidden; }
+.split { margin: 4px 0 12px; }
+
+/* ---------- working steps ---------- */
+.working { margin: 12px 0; border-top: 1px solid var(--border); padding-top: 10px; }
+.working summary { cursor: pointer; font-weight: 600; }
+.working ol { margin: 10px 0 6px; padding-left: 22px; }
+.working li { margin-bottom: 6px; }
+.working-body ol { margin: 10px 0 6px; padding-left: 22px; }
+.working-body li { margin-bottom: 6px; }
+
+/* ---------- quiz ---------- */
+.opts { display: grid; gap: 10px; margin: 12px 0; }
+.opt {
+  text-align: left; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.right { background: var(--accent-soft); border-color: var(--accent); }
+.opt.wrong { border-color: var(--c-lost); }
+.opt:disabled { cursor: default; }
+.feedback { margin: 8px 0 12px; min-height: 1.5em; }
+.missed { padding-left: 20px; }
+.missed li { margin-bottom: 8px; }
+
+/* ---------- surprises ---------- */
+.scard h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.scard .fields { margin-bottom: 12px; }
+
+/* ---------- check-in ---------- */
+.plan-line { stroke: var(--c-inv); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.actual-line { stroke: var(--accent); stroke-width: 2.5; }
+.actual-dot { fill: var(--accent); }
+.sw-line-plan { background: var(--c-inv); }
+.sw-line-actual { background: var(--accent); }
+table.history { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+table.history th, table.history td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+table.history th { color: var(--muted); font-weight: 600; font-size: 0.88rem; }
+
+/* ---------- method page ---------- */
+.prose { max-width: 720px; padding-bottom: 24px; }
+.prose h2 { margin: 28px 0 8px; font-size: 1.2rem; }
+.formula {
+  background: var(--accent-soft); border-radius: 8px; padding: 10px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; overflow-x: auto;
+}

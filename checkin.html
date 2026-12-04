@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Monthly check-in – FinTools</title>
+  <meta name="description" content="Set a money goal and log your progress once a month. Stored only on your device.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Fin<span>Tools</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="ask.html">Ask</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="surprises.html">Surprises</a>
+        <a class="active" href="checkin.html">Check-in</a>
+        <a href="method.html">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="page-head">
+      <h1>Monthly check-in</h1>
+      <p>Set a goal, then log what your investments are worth once a month. See if you are on track.</p>
+    </div>
+    <p class="privacy"><strong>Stored only in this browser.</strong> Nothing is uploaded. Clearing your browser data erases it, so use Export to keep a backup.</p>
+
+    <details class="mine" id="goal-details" open>
+      <summary>Your goal</summary>
+      <div class="fields">
+        <div class="field"><label for="g-target">Goal amount</label><div class="numbox"><span>₹</span><input id="g-target" type="number" min="1000" step="10000" placeholder="5000000" inputmode="numeric"></div></div>
+        <div class="field"><label for="g-years">Years to reach it</label><div class="numbox"><input id="g-years" type="number" min="1" max="40" step="1" placeholder="10" inputmode="numeric"><span>yrs</span></div></div>
+        <div class="field"><label for="g-start">Start month (YYYY-MM)</label><div class="numbox"><input id="g-start" type="month" placeholder="2026-12"></div></div>
+        <div class="field"><label for="g-rate">Assumed return per year</label><div class="numbox"><input id="g-rate" type="number" min="0" max="30" step="0.5" inputmode="decimal"><span>%</span></div></div>
+      </div>
+      <p><button class="btn" id="save-goal" type="button">Save goal</button> <span class="status" id="goal-msg" role="status"></span></p>
+      <p class="fineprint">The return is an assumption, not a forecast. The plan works out the steady monthly amount that would reach your goal at that rate.</p>
+    </details>
+
+    <section id="tracker" hidden>
+      <h2 class="section-title">This month</h2>
+      <div class="panel">
+        <div class="fields">
+          <div class="field"><label for="c-month">Month (YYYY-MM)</label><div class="numbox"><input id="c-month" type="month" placeholder="2026-12"></div></div>
+          <div class="field"><label for="c-value">What your investments are worth now</label><div class="numbox"><span>₹</span><input id="c-value" type="number" min="0" step="1000" inputmode="numeric"></div></div>
+        </div>
+        <p><button class="btn" id="save-checkin" type="button">Save check-in</button> <span class="status" id="checkin-msg" role="status"></span></p>
+        <p class="fineprint" id="due"></p>
+      </div>
+
+      <h2 class="section-title">Your progress</h2>
+      <div id="summary"></div>
+      <div class="legend"><span class="sw sw-line-plan"></span> Plan <span class="sw sw-line-actual"></span> Your check-ins</div>
+      <div class="chart" id="check-chart"></div>
+
+      <div id="history-wrap">
+        <h2 class="section-title">History</h2>
+        <table class="history">
+          <thead><tr><th>Month</th><th>Value</th><th>Vs plan</th><th></th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <h2 class="section-title">Your data</h2>
+    <div class="actions">
+      <button class="btn-alt" id="reminder" type="button">Add a monthly reminder to my calendar</button>
+      <button class="btn-alt" id="export" type="button">Export</button>
+      <label class="btn-alt filebtn">Import<input id="import" type="file" accept="application/json,.json"></label>
+      <button class="btn-alt" id="clear" type="button">Clear everything</button>
+    </div>
+    <p class="status" id="data-msg" role="status"></p>
+
+  </main>
+
+  <footer class="site">
+    <div class="wrap">For education only. Not financial advice. This site loads no outside scripts and makes no network requests.</div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="checkin.js"></script>
+</body>
+</html>
