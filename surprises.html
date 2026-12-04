@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Surprising numbers – FinTools</title>
+  <meta name="description" content="Small habits turned into big numbers. Change them, then share.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Fin<span>Tools</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="ask.html">Ask</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="quiz.html">Quiz</a>
+        <a class="active" href="surprises.html">Surprises</a>
+        <a href="checkin.html">Check-in</a>
+        <a href="method.html">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="page-head">
+      <h1>Surprising numbers</h1>
+      <p>Small habits, long periods. Change the numbers and share what surprises you.</p>
+    </div>
+    <p class="privacy"><strong>Private by design.</strong> Everything runs in your browser. No sign-up, no tracking, nothing is sent anywhere. Your numbers are saved only on this device.
+      <button type="button" class="linkbtn" id="reset">Clear my saved numbers</button></p>
+    <details class="mine" open>
+      <summary>Assumptions used on this page</summary>
+      <div class="fields" id="assume"></div>
+      <p class="fineprint">These are illustrations, not forecasts. Real returns and inflation change from year to year, and fees and tax are not included. <a href="method.html">How the numbers are worked out</a></p>
+    </details>
+    <section class="stack" id="cards"></section>
+
+  </main>
+
+  <footer class="site">
+    <div class="wrap">For education only. Not financial advice. This site loads no outside scripts and makes no network requests.</div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="surprises.js"></script>
+</body>
+</html>

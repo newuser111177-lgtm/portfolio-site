@@ -1,3 +1,5 @@
+// Drives the three calculator pages (sip.html, emi.html, inflation.html).
+// Each page contains one <section id="panel-..."> and this script fills it in.
 (function () {
   "use strict";
 
@@ -64,6 +66,15 @@
     panel.querySelector(".tiles").innerHTML = html;
   }
 
+  // "Show the working": the steps behind the numbers, using the visitor's own values.
+  function working(panel, steps) {
+    var box = panel.querySelector(".working-body");
+    if (!box) return;
+    var html = "<ol>";
+    steps.forEach(function (s) { html += "<li>" + esc(s) + "</li>"; });
+    box.innerHTML = html + "</ol>";
+  }
+
   // ---------- panels ----------
   function renderSip(panel) {
     var p = Fin.get(), n = p.years;
@@ -89,6 +100,14 @@
     panel.querySelector(".insight").textContent =
       "Of the " + short(fv) + " you end up with, about " + pct + "% is growth you never had to put in. " +
       "At " + trim(p.inflation) + "% inflation, that " + short(fv) + " will only buy what " + short(real) + " buys today.";
+    working(panel, [
+      "Monthly rate = " + trim(p.rate) + "% ÷ 12 = " + trim(p.rate / 12) + "% a month. The " + trim(p.rate) + "% is an assumption you chose, not a forecast.",
+      "Number of months = " + n + " years × 12 = " + (n * 12) + ".",
+      "Each " + inr(p.sip) + " goes in at the start of a month and then grows for every month that is left. Formula: value = " + inr(p.sip) + " × ((1 + m)^months − 1) ÷ m × (1 + m), where m is the monthly rate.",
+      "That gives " + inr(fv) + " (about " + short(fv) + "). Of this, " + short(inv) + " is money you put in and " + short(gain) + " is growth.",
+      "In today's money: " + short(fv) + " ÷ (1 + " + trim(p.inflation) + "%)^" + n + " = " + short(real) + ".",
+      "Not included: fund charges, taxes, and the ups and downs of real markets."
+    ]);
   }
 
   function renderEmi(panel) {
@@ -125,6 +144,14 @@
       "For every ₹100 you borrow you repay about ₹" + Math.round((total / p.loan) * 100) + ". " +
       "In the first year about " + Math.round(y1 * 100) + "% of each EMI is interest. " +
       "A 1% higher rate would add about " + inr(diff) + " to every monthly payment.";
+    working(panel, [
+      "Monthly rate = " + trim(p.loanRate) + "% ÷ 12 = " + trim(p.loanRate / 12) + "% a month.",
+      "Number of months = " + p.loanYears + " years × 12 = " + N + ".",
+      "EMI = P × m × (1 + m)^N ÷ ((1 + m)^N − 1), where P = " + inr(p.loan) + ", m is the monthly rate and N the months. This gives " + inr(e) + " a month.",
+      "You repay " + inr(e) + " × " + N + " = " + short(total) + ". Interest = " + short(total) + " − " + short(p.loan) + " = " + short(interest) + ".",
+      "Each month the interest is the balance still owed × m. The rest of the EMI reduces the balance, so early EMIs are mostly interest.",
+      "Assumes a fixed rate. Floating-rate loans, fees and part-payments will change the real figures."
+    ]);
   }
 
   function renderInflation(panel) {
@@ -151,30 +178,42 @@
     panel.querySelector(".insight").textContent =
       "Over " + n + " years, inflation quietly removes about " + lostPct + "% of your money's buying power. " +
       "Your investments must beat " + trim(p.inflation) + "% just to stand still. At " + trim(p.rate) + "% a year your real growth is about " + trim(realRet) + "%.";
+    working(panel, [
+      "Price after " + n + " years = " + inr(p.amount) + " × (1 + " + trim(p.inflation) + "%)^" + n + " = " + short(cost) + ".",
+      "Buying power of " + inr(p.amount) + " after " + n + " years = " + inr(p.amount) + " ÷ (1 + " + trim(p.inflation) + "%)^" + n + " = " + short(worth) + " in today's terms.",
+      "Real return = (1 + " + trim(p.rate) + "%) ÷ (1 + " + trim(p.inflation) + "%) − 1 = " + trim(realRet) + "% a year. The " + trim(p.rate) + "% is an assumption, not a forecast.",
+      "Assumes inflation stays the same every year. In reality it moves around, and different things (food, rent, school fees) rise at different speeds."
+    ]);
   }
 
   var PANELS = {
     sip: {
       fields: ["sip", "years", "rate", "inflation"],
       related: ["SIP (Systematic Investment Plan)", "Compound Interest", "Rule of 72", "CAGR", "Mutual Fund"],
-      render: renderSip
+      render: renderSip,
+      last: { page: "sip.html", label: "SIP & growth" }
     },
     emi: {
       fields: ["loan", "loanRate", "loanYears"],
       related: ["EMI (Equated Monthly Instalment)", "Principal", "Interest Rate", "Secured vs Unsecured Loan"],
-      render: renderEmi
+      render: renderEmi,
+      last: { page: "emi.html", label: "EMI & loans" }
     },
     inflation: {
       fields: ["amount", "years", "inflation", "rate"],
       related: ["Inflation", "Real Return", "Time Value of Money"],
-      render: renderInflation
+      render: renderInflation,
+      last: { page: "inflation.html", label: "Inflation & real cost" }
     }
   };
 
-  // Build the input fields and "related terms" links once.
+  var active = [];
   Object.keys(PANELS).forEach(function (id) {
     var panel = document.getElementById("panel-" + id);
+    if (!panel) return;
     var cfg = PANELS[id];
+    active.push({ panel: panel, cfg: cfg });
+
     var box = panel.querySelector(".fields");
     cfg.fields.forEach(function (k) { box.appendChild(Fin.field(k)); });
 
@@ -190,32 +229,10 @@
   });
 
   function renderAll() {
-    Object.keys(PANELS).forEach(function (id) {
-      PANELS[id].render(document.getElementById("panel-" + id));
-    });
+    active.forEach(function (a) { a.cfg.render(a.panel); });
+    if (active.length) Fin.store.set("fintools.last", active[0].cfg.last);
   }
 
-  function showTab(id) {
-    if (!PANELS[id]) id = "sip";
-    Object.keys(PANELS).forEach(function (k) {
-      var on = k === id;
-      document.getElementById("panel-" + k).hidden = !on;
-      document.getElementById("tab-" + k).setAttribute("aria-selected", on ? "true" : "false");
-    });
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (b) {
-    b.addEventListener("click", function () {
-      var id = b.getAttribute("data-tab");
-      showTab(id);
-      try { history.replaceState(null, "", "#" + id); } catch (e) { /* ignore */ }
-    });
-  });
-  window.addEventListener("hashchange", function () { showTab(location.hash.slice(1)); });
-
-  document.getElementById("reset").addEventListener("click", function () { Fin.reset(); });
   Fin.onChange(renderAll);
-
-  showTab(location.hash.slice(1));
   renderAll();
 })();

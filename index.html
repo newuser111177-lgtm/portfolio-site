@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>FinTools – Finance you can see and try</title>
-  <meta name="description" content="A plain-language finance glossary connected to live calculators. Private, no sign-up.">
+  <meta name="description" content="Ask money questions in one line, see the working, and try calculators. Private, no sign-up.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,56 +14,59 @@
       <a class="brand" href="index.html">Fin<span>Tools</span></a>
       <nav>
         <a class="active" href="index.html">Home</a>
-        <a href="glossary.html">Glossary</a>
+        <a href="ask.html">Ask</a>
         <a href="calculators.html">Calculators</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="surprises.html">Surprises</a>
+        <a href="checkin.html">Check-in</a>
+        <a href="method.html">How it works</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
+
     <section class="hero">
       <h1>Finance you can see and try.</h1>
-      <p>Learn a money term, then play with it. Every explanation connects to a calculator, and every example can use your own numbers. No sign-up, nothing sent anywhere.</p>
-      <a class="btn" href="calculators.html">Open the calculators</a>
-      <a class="btn-alt" href="glossary.html">Browse the glossary</a>
+      <p>Ask a money question in one line, see exactly how the answer was worked out, and play with it. No sign-up, nothing sent anywhere.</p>
+      <div class="askbox">
+        <input id="home-q" type="text" placeholder="e.g. 5000 a month for 10 years" aria-label="Ask a money question" autocomplete="off">
+        <button class="btn" id="home-go" type="button">Answer</button>
+      </div>
+      <div class="chips" id="home-examples"></div>
     </section>
 
+    <section class="stack">
+      <div class="card" id="resume" hidden></div>
+      <div class="card" id="home-checkin" hidden></div>
+      <div class="card" id="home-tod"></div>
+    </section>
+
+    <h2 class="section-title">Explore</h2>
     <section class="cards">
-      <div class="card">
-        <h3>SIP &amp; growth</h3>
-        <p>See how regular investing compounds, year by year.</p>
-        <a href="calculators.html#sip">Try it &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>EMI &amp; loans</h3>
-        <p>See how much of what you repay is really interest.</p>
-        <a href="calculators.html#emi">Try it &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Inflation &amp; real cost</h3>
-        <p>Watch rising prices shrink what your money can buy.</p>
-        <a href="calculators.html#inflation">Try it &rarr;</a>
-      </div>
+      <div class="card"><h3>Ask</h3><p>Type a question in plain words and get an answer with the working shown.</p><a href="ask.html">Ask now &rarr;</a></div>
+      <div class="card"><h3>Calculators</h3><p>SIP, EMI and inflation, each on its own page with live charts.</p><a href="calculators.html">Open &rarr;</a></div>
+      <div class="card"><h3>Glossary</h3><p>Plain-language terms with examples that use your own numbers.</p><a href="glossary.html">Browse &rarr;</a></div>
+      <div class="card"><h3>Quiz</h3><p>A new term every day and a quick five-question quiz.</p><a href="quiz.html">Play &rarr;</a></div>
+      <div class="card"><h3>Surprises</h3><p>Small habits turned into big numbers, ready to share.</p><a href="surprises.html">See them &rarr;</a></div>
+      <div class="card"><h3>Check-in</h3><p>Set a goal and log your progress once a month.</p><a href="checkin.html">Start &rarr;</a></div>
     </section>
 
     <section class="points">
-      <div class="card">
-        <h3>Connected</h3>
-        <p>Glossary terms link straight to the calculator that shows them in action.</p>
-      </div>
-      <div class="card">
-        <h3>Made for you</h3>
-        <p>Enter your own figures once and the examples across the site speak in your numbers.</p>
-      </div>
-      <div class="card">
-        <h3>Private by design</h3>
-        <p>Everything runs in your browser. No accounts, no tracking, no outside requests.</p>
-      </div>
+      <div class="card"><h3>Shows its working</h3><p>Every answer lists the steps and the assumptions behind it. <a href="method.html">How it works</a></p></div>
+      <div class="card"><h3>Remembers you, privately</h3><p>Your numbers are kept only on this device, so you can pick up where you left off.</p></div>
+      <div class="card"><h3>No outside requests</h3><p>No accounts, no tracking, no third-party scripts. The pages cannot send your data anywhere.</p></div>
     </section>
+
   </main>
 
   <footer class="site">
-    <div class="wrap">For education only. Not financial advice.</div>
+    <div class="wrap">For education only. Not financial advice. This site loads no outside scripts and makes no network requests.</div>
   </footer>
+
+  <script src="shared.js"></script>
+  <script src="terms.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>

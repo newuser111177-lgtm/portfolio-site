@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>How the numbers are worked out – FinTools</title>
+  <meta name="description" content="The formulas, assumptions and limits behind every number on this site.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Fin<span>Tools</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="ask.html">Ask</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="surprises.html">Surprises</a>
+        <a href="checkin.html">Check-in</a>
+        <a class="active" href="method.html">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="page-head">
+      <h1>How the numbers are worked out</h1>
+      <p>Every figure on this site comes from the plain formulas below. Nothing is predicted, and nothing is sent anywhere.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Rates are assumptions, not forecasts</h2>
+      <p>When you see a return such as 12% a year, it is a number you chose (or a starting example we filled in). It is not a prediction. Real investments go up and down from year to year, and can lose money. Nobody can know in advance what they will return.</p>
+
+      <h2>SIP (regular monthly investing)</h2>
+      <p>The yearly rate is divided by 12 to get a monthly rate <em>m</em>. Each monthly amount goes in at the start of the month and then grows for every month that remains.</p>
+      <p class="formula">Value = amount × ((1 + m)<sup>months</sup> − 1) ÷ m × (1 + m)</p>
+      <p>Example: ₹10,000 a month for 15 years at 12% a year has m = 1% and 180 months, which gives about ₹50.46 lakh. You would have put in ₹18 lakh.</p>
+
+      <h2>A single lump sum</h2>
+      <p>The amount is multiplied by (1 + rate) once for every year.</p>
+      <p class="formula">Value = amount × (1 + rate)<sup>years</sup></p>
+
+      <h2>Two conventions that give slightly different results</h2>
+      <p>The SIP uses a monthly rate (12% ÷ 12 = 1% a month), which works out to about 12.7% over a full year. The lump sum uses the rate exactly once a year. Both are common conventions, but they are not identical, so a SIP figure and a lump-sum figure at the same stated rate are not directly comparable.</p>
+
+      <h2>EMI (loan repayments)</h2>
+      <p>The yearly rate is divided by 12, and the loan is repaid in equal monthly amounts over <em>N</em> months.</p>
+      <p class="formula">EMI = P × m × (1 + m)<sup>N</sup> ÷ ((1 + m)<sup>N</sup> − 1)</p>
+      <p>Each month, the interest is the balance still owed × m. The rest of the EMI reduces the balance. That is why early payments are mostly interest.</p>
+
+      <h2>Inflation and “today's money”</h2>
+      <p>Prices are assumed to rise by the same percentage every year. A future amount in today's money is the future amount divided by (1 + inflation)<sup>years</sup>.</p>
+      <p>Real return = (1 + return) ÷ (1 + inflation) − 1.</p>
+
+      <h2>Goals and check-ins</h2>
+      <p>To reach a goal, the steady monthly amount is the goal divided by the value of ₹1 a month for the same period and rate. In the check-in tracker, “plan says it should be” is the value that steady plan would have reached by that month.</p>
+
+      <h2>What is left out</h2>
+      <ul>
+        <li>Fund charges, brokerage and other costs.</li>
+        <li>Taxes on gains or interest.</li>
+        <li>Rates that change over time, including floating-rate loans.</li>
+        <li>Part-payments, fees and penalties on loans.</li>
+        <li>Different things rising in price at different speeds.</li>
+      </ul>
+      <p>Because of this, treat results as a way to compare options and understand the shape of things, not as a promise or a recommendation.</p>
+
+      <h2>Your data</h2>
+      <p>Your numbers, goals and check-ins are stored only in your own browser. The pages are set up so they cannot make network requests or load outside scripts, which means your figures cannot leave your device. You can clear everything from the buttons on the calculator, glossary and check-in pages.</p>
+    </div>
+
+  </main>
+
+  <footer class="site">
+    <div class="wrap">For education only. Not financial advice. This site loads no outside scripts and makes no network requests.</div>
+  </footer>
+
+  <script src="shared.js"></script>
+</body>
+</html>
